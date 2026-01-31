@@ -1,0 +1,170 @@
+<% layout("/layouts/boilerplate") %>
+<style>
+  #filters {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Filters */
+.filter {
+  margin-top:1rem ;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.filter:hover {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.tax-info {
+  display: none;
+}
+
+/* Tax toggle – desktop */
+.tax-toggle {
+  margin-left: auto;          /* push to right in flex row */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 3.2rem;
+  padding: 0 1.2rem;
+
+  border: 1px solid black;
+  border-radius: 1.5rem;
+
+  white-space: nowrap;        /* prevent text breaking */
+  flex-shrink: 0;             /* never shrink */
+}
+
+/* ================= Laptop ================= */
+@media (max-width: 1200px) {
+  #filters {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .tax-toggle {
+    grid-column: 1 / -1;   /* full row */
+    justify-self: flex-end;
+    margin-top: 1rem;
+  }
+}
+
+/* ================= Tablet ================= */
+@media (max-width: 992px) {
+  #filters {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .tax-toggle {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 1rem;
+  }
+}
+
+/* ================= Mobile ================= */
+@media (max-width: 576px) {
+  #filters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tax-toggle {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 1rem;
+  }
+}
+
+</style>
+
+    <div id="filters">
+      <div class="filter">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p>Rooms</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-mountain-city"></i></div>
+        <p>Iconic Cities</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-mountain"></i></div>
+        <p>Mountains</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-brands fa-fort-awesome"></i></div>
+        <p>Castels</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Amazing Pools</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-campground"></i></div>
+        <p>Camping</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-cow"></i></div>
+        <p>Farms</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-regular fa-snowflake"></i></div>
+        <p>Arctic</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-igloo"></i></div>
+        <p>Domes</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-sailboat"></i></div>
+        <p>Boats</p>
+      </div>
+
+      <div class="tax-toggle">
+        <div class="form-check-reverse form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+          <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+        </div>
+      </div>
+
+    </div>
+    
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+      <% for(let listing of allListings) { %>
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+        <div class="card col listing-card">
+          <img src="<%= listing.image.url %>" class="card-img-top" alt="Listing_Image" style="height: 20rem;">
+          <div class="card-img-overlay"></div>
+          <div class="card-body">
+            <p class="card-text"> 
+              <b><%= listing.title %></b> <br>
+              &#8377; <%= listing.price.toLocaleString("en-IN") %> / Night
+              <i class="tax-info"> &nbsp; &nbsp;+18% GST</i>
+            </p>
+          </div>
+        </div>
+        </a>
+      <% } %>
+    </div>
+
+    <script>
+      let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+      taxSwitch.addEventListener("click", () => {
+        let taxInfo = document.getElementsByClassName("tax-info");
+        for (info of taxInfo) {
+          if(info.style.display != "inline") {
+            info.style.display = "inline";
+          } else {
+            info.style.display = "none";
+          }
+        }
+      })
+    </script>
+
